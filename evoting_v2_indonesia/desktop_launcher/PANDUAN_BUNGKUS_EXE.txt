@@ -1,0 +1,46 @@
+PANDUAN LENGKAP INSTALASI & PEMBUNGKUSAN KE .EXE (WINDOWS)
+E-Voting OSIS & Pesantren Terpadu (Versi 2.0)
+================================================================
+
+A. PERSIAPAN BASIS DATA BERSIH
+1. Jalankan XAMPP Control Panel (atau Laragon), lalu aktifkan MySQL/MariaDB.
+2. Jalankan peluncur VOP atau Apache XAMPP, lalu buka halaman pemasangan:
+   - Peluncur VOP: http://127.0.0.1:8080/setup_otomatis.php
+   - Apache XAMPP: http://localhost/evoting_v2/setup_otomatis.php
+3. Klik "Pasang Basis Data Bersih". Pemasangan hanya berjalan dari komputer
+   lokal dan dihentikan jika basis data sudah memiliki tabel.
+4. Jika pemasangan otomatis tidak tersedia, buka http://localhost/phpmyadmin,
+   impor database/evoting_osis_pesantren_bersih.sql, lalu klik "Kirim" / "Go".
+5. Akun bawaan bersih:
+   - Admin Utama : nama pengguna = admin     | kata sandi = password
+   - Panitia     : nama pengguna = panitia1  | kata sandi = password
+   (WAJIB segera ubah kata sandi di menu "Kelola Panitia" setelah login pertama.)
+6. Pemasangan otomatis membuat config.local.php dengan kunci enkripsi acak.
+   Jangan unggah atau bagikan berkas tersebut.
+
+B. MENJALANKAN APLIKASI DI WINDOWS
+1. Salin seluruh folder aplikasi ke C:\xampp\htdocs\evoting_v2\
+   (atau folder pilihan Anda jika menggunakan peluncur .EXE).
+2. Peluncur VOP menyalakan server PHP lokal; layanan MySQL/MariaDB tetap harus
+   dinyalakan terlebih dahulu melalui XAMPP/Laragon.
+3. Pastikan ekstensi PHP "zip", "mysqli", "openssl", dan "fileinfo" aktif di php.ini
+   (XAMPP 8.x umumnya sudah mengaktifkan mysqli, openssl, fileinfo; pastikan baris
+   extension=zip tidak diawali tanda titik koma ';').
+4. Buka http://localhost/evoting_v2/index.php di peramban.
+
+C. MEMBUNGKUS MENJADI BERKAS .EXE (METODE PYINSTALLER)
+Catatan: Kompilasi biner Windows .EXE harus dijalankan di komputer Windows.
+1. Pasang Python 3.10+ dari python.org (centang "Add Python to PATH").
+2. Buka folder desktop_launcher\ lalu klik ganda berkas:
+   build_exe.bat
+3. Tunggu hingga muncul file:
+   desktop_launcher\dist\EVotingOSIS.exe
+4. Salin EVotingOSIS.exe ke folder utama aplikasi (sejajar dengan index.php).
+5. Klik ganda EVotingOSIS.exe: server PHP lokal akan menyala otomatis, jendela
+   aplikasi desktop akan terbuka, dan saat Anda menekan "Keluar & Hentikan Server",
+   semua proses berhenti dengan bersih.
+
+D. ALTERNATIF DISTRIBUSI SATU INSTALLER
+Untuk menyatukan aplikasi + EVotingOSIS.exe ke dalam satu installer Windows (Setup.exe),
+Anda dapat menggunakan Inno Setup (jrsoftware.org) dan mengarahkan berkas utama ke
+EVotingOSIS.exe beserta seluruh isi folder aplikasi.
