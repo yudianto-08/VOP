@@ -11,22 +11,23 @@ Portal satu halaman terpadu (`index.php`): Menyatukan halaman  Pemilih (Bilik Su
   sebelum penyimpanan transaksional.
 - Ramah Operator (1 Klik Siap Pakai):
   * `setup_otomatis.php` untuk memasang database bersih tanpa perlu membuka phpMyAdmin.
-  * Peluncur `EVotingOSIS.exe` otomatis menyalakan MySQL (XAMPP) & server PHP lokal serta menampilkan indikator status yang jelas.
+  * Peluncur `EVotingOSIS.exe` menyalakan server PHP lokal serta menampilkan indikator status. MySQL/MariaDB harus dinyalakan lebih dahulu melalui XAMPP/Laragon.
   * Installer tunggal Windows `Setup_VOP_EVoting_v1.0.0.exe`berbahasa Indonesia dengan ikon `evoting-gedung.ico`.
- *Keamanan & Kriptografi: Kata sandi di-hash menggunakan `bcrypt`, proteksi CSRF & anti brute-force, pemisahan kunci enkripsi produksi melalui `config.local.php` (`EVOTING_ENC_KEY`), enkripsi suara `AES-256-CBC` ber-IV acak per suara, serta kode verifikasi suara anonim 16 karakter (`SHA-256`).
+ *Keamanan & Kriptografi: Kata sandi di-hash menggunakan `bcrypt`, proteksi CSRF & anti brute-force, pemisahan kunci enkripsi melalui `config.local.php` (`EVOTING_ENC_KEY`), enkripsi suara `AES-256-CBC` ber-IV acak per suara, serta kode verifikasi suara anonim 16 karakter (`SHA-256`).
 
  Berkas unduhan, verifikasi checksum (SHA-256)
 | Berkas | Keterangan | Checksum SHA-256 |
 | :--- | :--- | :--- |
 | `Setup_VOP_EVoting_v1.0.0.exe` | Installer Windows (Bahasa Indonesia) 
 | `E479F3740CEB18BA0AE20253175BE2932944E8743A0FA48F7A34FDFFB0D0B39E` |
-| `evoting_v2_indonesia.zip` | Kode sumber lengkap dan database
-| `DD329F798DE73841A569C86A584CB1A5EAC47F489F17B8F436787E2DF12D5C65`|
+| `vop.zip` | Kode sumber lengkap dan installer Windows
+| `BC5CF721C2D776A57102185DB3817814227E9D719CCC96CB3FF3D18BE214215A`|
+| `VOP-sumber-diperbarui.zip` | Kode sumber VOP dengan pemasang lokal dan konfigurasi kunci privat
+| `9C20DF7464930173C458FBF1B079BABB8D9EAACBBA45854DED8E50DF3A86A731`|
 
 Panduan singkat setelah Instalasi (pemasangan VOP di OS)
-1. Pastikan XAMPP / Laragon sudah terpasang (PHP 8+ dengan ekstensi `mysqli`, `openssl`, `fileinfo`, dan `zip` aktif).
-2. Jalankan `EVotingOSIS.exe` dari pintasan Desktop database akan terdeteksi otomatis (atau klik Pasang Database Otomatis Sekarang jika baru
-    pertama kali).
+1. Pastikan XAMPP / Laragon sudah terpasang (PHP 8+ dengan ekstensi `mysqli`, `openssl`, `fileinfo`, dan `zip` aktif), lalu nyalakan MySQL/MariaDB.
+2. Jalankan `EVotingOSIS.exe` dari pintasan Desktop. Jika ini pemasangan baru, buka `http://127.0.0.1:8080/setup_otomatis.php` dan klik "Pasang Basis Data Bersih". Peluncur tidak menyalakan MySQL.
 3. Login pertama kali menggunakan akun bawaan:
    *Administrator Utama: `admin` | Kata sandi awal: `password`
    *Panitia: `panitia1`			   | Kata sandi awal: `password`

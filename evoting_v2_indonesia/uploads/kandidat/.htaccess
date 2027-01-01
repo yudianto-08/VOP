@@ -1,0 +1,5 @@
+# Cegah eksekusi skrip di dalam folder unggahan foto kandidat
+<FilesMatch "\.(php|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
